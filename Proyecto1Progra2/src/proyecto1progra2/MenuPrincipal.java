@@ -11,9 +11,14 @@ package proyecto1progra2;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
+
+
 
 public class MenuPrincipal extends javax.swing.JFrame {
 
+public static Map<String,String> USUARIOS = new HashMap<>();
 
     
     public MenuPrincipal() {
@@ -68,6 +73,11 @@ public class MenuPrincipal extends javax.swing.JFrame {
        
         // Agregar el panel al JFrame
         add(panel);
+        
+         // Acciones (abrir ventanas nuevas)
+        btnCrear.addActionListener(e -> new CrearUsuario().setVisible(true));
+        btnLogin.addActionListener(e -> new Login().setVisible(true));
+        btnSalir.addActionListener(e -> System.exit(0));
         
     }
     
